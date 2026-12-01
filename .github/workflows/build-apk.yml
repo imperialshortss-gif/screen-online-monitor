@@ -6,8 +6,12 @@ on:
     paths:
       - "app/**"
       - "*.gradle.kts"
+      - "gradle.properties"
       - "settings.gradle.kts"
       - ".github/workflows/build-apk.yml"
+concurrency:
+  group: android-apk-build
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,9 +24,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
-        run: gradle assembleDebug
+      - name: Build debug APK (retry transient repository errors)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "Build attempt ${attempt}/3"
+            if gradle --no-daemon --max-workers=2 assembleDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed; waiting before retry to allow Maven repositories to recover..."
+              sleep $((attempt * 30))
+            fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: screen-online-monitor-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

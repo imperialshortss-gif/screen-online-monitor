@@ -43,6 +43,8 @@ class MonitorService : Service() {
     private val processing = AtomicBoolean(false)
     private var positiveCount = 0
     private var negativeCount = 0
+    private val positiveThreshold = 4
+    private val negativeThreshold = 8
     private var online = false
     private var lastFrameAt = 0L
 
@@ -98,29 +100,36 @@ class MonitorService : Service() {
             padded.copyPixelsFromBuffer(buffer)
             val bitmap = Bitmap.createBitmap(padded, 0, 0, width, height)
             padded.recycle()
-            recognizer.process(InputImage.fromBitmap(bitmap, 0))
+            // WhatsApp shows presence below the contact name in the chat toolbar.
+            // Ignore the message body so "online" in a message cannot trigger detection.
+            val statusArea = Bitmap.createBitmap(bitmap, 0, 0, width, (height * 0.22f).toInt().coerceAtLeast(1))
+            recognizer.process(InputImage.fromBitmap(statusArea, 0))
                 .addOnSuccessListener { result ->
-                    val found = Regex("(?i)\\bONLINE\\b").containsMatchIn(result.text)
+                    val lines = result.textBlocks.flatMap { it.lines }.map { it.text.trim() }
+                    val found = lines.any { it.equals("ONLINE", ignoreCase = true) }
+
                     if (found) {
                         positiveCount++
                         negativeCount = 0
-                        if (!online && positiveCount >= 2) {
+                        if (!online && positiveCount >= positiveThreshold) {
                             online = true
                             record("ONLINE")
                             notifyEvent("Contact is ONLINE")
                         }
-                    } else {
+                    } else if (lines.isNotEmpty()) {
+                        // Empty/unreadable frames do not count as OFFLINE.
                         negativeCount++
                         positiveCount = 0
-                        if (online && negativeCount >= 3) {
+                        if (online && negativeCount >= negativeThreshold) {
                             online = false
                             record("OFFLINE")
                             notifyEvent("Contact is OFFLINE")
                         }
                     }
                 }
-                .addOnFailureListener { /* OCR errors are ignored; they never create false OFFLINE events. */ }
+                .addOnFailureListener { /* OCR errors never create OFFLINE events. */ }
                 .addOnCompleteListener {
+                    statusArea.recycle()
                     bitmap.recycle()
                     image.close()
                     processing.set(false)

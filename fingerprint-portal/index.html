@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Case Records Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink"><span class="brand-mark">CR</span><span><b>CASE RECORDS</b><small>OFFICIAL RECORDS PORTAL</small></span></a>
+    <nav><button class="nav-link" id="adminOpen">Administrator</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> RECORD SEARCH & FINGERPRINT SUBMISSION</div>
+        <h1>Access your<br><em>case record.</em></h1>
+        <p>Enter the assigned record ID to view case information and submit the required fingerprint photographs.</p>
+      </div>
+      <div class="search-card">
+        <div class="card-icon">⌕</div>
+        <h2>Find a record</h2>
+        <p>Enter the unique ID provided to you.</p>
+        <form id="lookupForm">
+          <label for="recordId">RECORD ID</label>
+          <div class="input-wrap"><input id="recordId" autocomplete="off" placeholder="e.g. E5211212" required><button type="submit" aria-label="Search">→</button></div>
+          <div class="hint">Use the ID exactly as it appears on your notice.</div>
+        </form>
+        <div id="lookupMessage" class="message" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="recordSection" class="record-section hidden">
+      <div class="section-kicker">RECORD DETAILS</div>
+      <div id="recordContent"></div>
+    </section>
+    <section class="info-strip">
+      <div><span class="info-icon">01</span><b>Search securely</b><p>Use your assigned record ID to locate the correct case.</p></div>
+      <div><span class="info-icon">02</span><b>Review details</b><p>Check the information before continuing.</p></div>
+      <div><span class="info-icon">03</span><b>Submit fingerprints</b><p>Capture the required fingers using your device camera.</p></div>
+    </section>
+  </main>
+  <footer><span>CASE RECORDS PORTAL</span><span>For authorized record access</span></footer>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-panel admin-panel">
+      <button class="modal-close" data-close="adminModal" aria-label="Close">×</button>
+      <div class="section-kicker">RESTRICTED ACCESS</div><h2 id="adminTitle">Administrator sign in</h2>
+      <p class="muted">Sign in with your administrator account.</p>
+      <form id="loginForm" class="stack-form">
+        <label>Email address<input type="email" id="adminEmail" required autocomplete="username"></label>
+        <label>Password<input type="password" id="adminPassword" required autocomplete="current-password"></label>
+        <button class="primary-btn" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div id="loginMessage" class="message"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="adminDashboard" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+    <div class="modal-panel dashboard-panel">
+      <button class="modal-close" data-close="adminDashboard" aria-label="Close">×</button>
+      <div class="dashboard-head"><div><div class="section-kicker">RECORD MANAGEMENT</div><h2 id="dashboardTitle">Administrator dashboard</h2></div><button class="text-btn" id="logoutBtn">Sign out</button></div>
+      <form id="recordForm" class="admin-form">
+        <h3>Create a record</h3>
+        <div class="form-grid">
+          <label>Assigned record ID<input id="newId" required placeholder="E5211212"></label>
+          <label>Full name<input id="newName" required></label>
+          <label>Case number<input id="newCase"></label>
+          <label>Court<input id="newCourt"></label>
+          <label>Judge<input id="newJudge"></label>
+          <label>Record status<select id="newStatus"><option>Active</option><option>Pending</option><option>Closed</option></select></label>
+        </div>
+        <label>Additional details<textarea id="newDetails" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">Save record <span>→</span></button>
+      </form>
+      <div id="adminMessage" class="message"></div>
+      <div class="admin-records"><h3>Recent records</h3><div id="adminRecordList" class="record-list">Sign in to load records.</div></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="captureModal" role="dialog" aria-modal="true" aria-labelledby="captureTitle">
+    <div class="modal-panel capture-panel">
+      <button class="modal-close" data-close="captureModal" aria-label="Close">×</button>
+      <div class="section-kicker">FINGERPRINT SUBMISSION</div>
+      <h2 id="captureTitle">Capture fingerprints</h2>
+      <p class="muted">Photograph each finger separately. Keep the palm outside the guide.</p>
+      <div class="capture-progress"><div id="progressBar"></div></div>
+      <div class="capture-meta"><span id="handLabel">LEFT HAND</span><span id="fingerCounter">1 OF 10</span></div>
+      <div class="video-wrap"><video id="cameraVideo" autoplay playsinline muted></video><div class="finger-guide"><span>POSITION ONE FINGER</span></div><div class="camera-status" id="cameraStatus">Camera not started</div></div>
+      <canvas id="captureCanvas" class="hidden"></canvas>
+      <div id="capturedPreview" class="captured-preview hidden"><img id="previewImage" alt="Captured finger"><div><b id="previewName">Left thumb</b><span>Photo captured</span></div></div>
+      <div class="capture-controls">
+        <button class="secondary-btn" id="startCamera">Start camera</button>
+        <button class="primary-btn" id="captureBtn" disabled>Capture finger</button>
+        <button class="secondary-btn hidden" id="retakeBtn">Retake</button>
+        <button class="primary-btn hidden" id="acceptBtn">Use photo →</button>
+      </div>
+      <label class="auto-toggle"><input type="checkbox" id="autoCapture"> Enable automatic capture when the image is steady</label>
+      <div class="capture-footer"><button class="text-btn" id="cancelCapture">Cancel</button><span id="captureHelp">Allow camera access when prompted.</span></div>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

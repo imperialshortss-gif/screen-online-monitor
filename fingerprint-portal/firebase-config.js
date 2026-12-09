@@ -1,10 +1,10 @@
-// Add the Firebase web app configuration from Firebase Console > Project settings.
-// These values identify your Firebase project; security is enforced by Firebase Rules.
+// Firebase web app configuration for fingerprint-case-portal.
+// Security is enforced by Firebase Authentication and the published Firestore/Storage Rules.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyBOlIuxokaBKy8nSm2z5LablDolKMxlSus",
+  authDomain: "fingerprint-case-portal.firebaseapp.com",
+  projectId: "fingerprint-case-portal",
+  storageBucket: "fingerprint-case-portal.firebasestorage.app",
+  messagingSenderId: "161556371044",
+  appId: "1:161556371044:web:954b41dbe5f90351f47171"
 };

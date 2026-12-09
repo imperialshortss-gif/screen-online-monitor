@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null &&
-        request.auth.token.email in ['REPLACE_WITH_ADMIN_EMAIL'];
+        request.auth.token.email == 'admin@fingerprint-portal.test';
     }
     match /records/{recordId} {
       // Public record lookup is by exact document ID; collection listing stays private.

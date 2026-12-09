@@ -2,19 +2,24 @@
 
 This is a standalone web portal in its own folder. The Android application and existing dashboard at the repository root are not changed by this project.
 
+## Administrator login
+The portal login screen uses a username and password. The username is `admin`; no real email address is shown or requested from the administrator.
+
+Firebase Authentication uses a private internal sign-in alias, `admin@fingerprint-portal.test`, behind the scenes because Firebase's built-in password sign-in uses an email/password credential. This is not an email inbox and does not need to receive messages. In Firebase Console > Authentication > Users, create one Email/Password user with that internal alias and the password you choose. Do not enable public account creation. Never put the password in this repository.
+
 ## Services
-- Firebase Authentication: administrator sign-in (create the administrator account in Firebase Console; public sign-up is not provided).
+- Firebase Authentication: administrator password sign-in.
 - Cloud Firestore: case records and submission state.
 - Firebase Storage: ten finger photographs per record (five fingers on each hand; no palm photographs).
 - Vercel: static hosting. Set the Vercel project Root Directory to `fingerprint-portal`.
 
 ## Firebase setup
 1. Create a Firebase project and register a Web App.
-2. Enable Email/Password under Authentication > Sign-in method. Create the administrator account yourself in Authentication > Users.
-3. Create a Firestore database and enable Cloud Storage. Cloud Storage may require the Firebase Blaze billing plan; set a budget alert before use.
-4. Copy the web app configuration into `firebase-config.js`.
-5. Replace `REPLACE_WITH_ADMIN_EMAIL` in both rules files with the administrator email, then publish `firestore.rules` and `storage.rules` in Firebase Console.
-6. In Firebase Authentication, add the administrator account. Do not enable public account creation.
+2. Enable Email/Password under Authentication > Sign-in method.
+3. Under Authentication > Users, add `admin@fingerprint-portal.test` as an Email/Password user and set the password you choose. This is an internal Firebase login alias, not a real mailbox.
+4. Create a Firestore database and enable Cloud Storage. Cloud Storage may require the Firebase Blaze billing plan; set a budget alert before use.
+5. Copy the web app configuration into `firebase-config.js`.
+6. Publish `firestore.rules` and `storage.rules` in Firebase Console.
 7. Deploy this folder to Vercel.
 
 ## Capture flow

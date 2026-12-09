@@ -3,7 +3,7 @@ service firebase.storage {
   match /b/{bucket}/o {
     function isAdmin() {
       return request.auth != null &&
-        request.auth.token.email == 'REPLACE_WITH_ADMIN_EMAIL';
+        request.auth.token.email == 'admin@fingerprint-portal.test';
     }
     match /records/{recordId}/fingerprints/{fileName} {
       allow write: if

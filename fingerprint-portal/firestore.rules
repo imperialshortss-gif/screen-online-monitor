@@ -12,12 +12,11 @@ service cloud.firestore {
       // Public submission can only change the fingerprint submission fields.
       allow update: if isAdmin() ||
         (resource.data.publicLookup == true &&
-         resource.data.fingerprintStatus != 'stored' &&
+         resource.data.fingerprintStatus != 'completed' &&
          request.resource.data.diff(resource.data).affectedKeys()
-           .hasOnly(['fingerprintStatus','fingerprintFiles','submittedAt']) &&
-         request.resource.data.fingerprintStatus == 'stored' &&
-         request.resource.data.fingerprintFiles is list &&
-         request.resource.data.fingerprintFiles.size() == 10);
+           .hasOnly(['fingerprintStatus','captureCount','submittedAt']) &&
+         request.resource.data.fingerprintStatus == 'completed' &&
+         request.resource.data.captureCount == 10);
     }
   }
 }

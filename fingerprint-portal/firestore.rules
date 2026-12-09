@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in ['REPLACE_WITH_ADMIN_EMAIL'];
+    }
+    match /records/{recordId} {
+      // Public record lookup is by exact document ID; collection listing stays private.
+      allow get: if resource.data.publicLookup == true || isAdmin();
+      allow list, create, delete: if isAdmin();
+      // Public submission can only change the fingerprint submission fields.
+      allow update: if isAdmin() ||
+        (resource.data.publicLookup == true &&
+         resource.data.fingerprintStatus != 'stored' &&
+         request.resource.data.diff(resource.data).affectedKeys()
+           .hasOnly(['fingerprintStatus','fingerprintFiles','submittedAt']) &&
+         request.resource.data.fingerprintStatus == 'stored' &&
+         request.resource.data.fingerprintFiles is list &&
+         request.resource.data.fingerprintFiles.size() == 10);
+    }
+  }
+}

@@ -5,3 +5,6 @@
 .capture-panel .video-wrap{aspect-ratio:4/3!important;max-height:68vh;}
 .capture-panel .finger-guide svg{width:72%;height:96%;max-width:none;}
 @media(max-width:760px){.capture-panel .video-wrap{aspect-ratio:4/3!important;max-height:58vh;}.capture-panel .finger-guide svg{width:72%;height:96%;}}
+
+/* Turn the dotted hand outline green immediately when a hand is detected */
+.capture-panel .finger-guide svg.detected{stroke:#20d17a;opacity:1;filter:drop-shadow(0 0 7px #20d17a88);}

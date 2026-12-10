@@ -83,7 +83,7 @@
       <button class="modal-close" data-close="captureModal" aria-label="Close">×</button>
       <div class="section-kicker">FINGERPRINT SUBMISSION</div>
       <h2 id="captureTitle">Capture fingerprints</h2>
-      <p class="muted">Capture one complete hand at a time. Spread all five fingers inside the guide; hand detection can capture automatically when your hand is steady.</p>
+      <p class="muted">Show one hand in the camera. It will be captured automatically as soon as it is detected.</p>
       <div class="capture-progress"><div id="progressBar"></div></div>
       <div class="capture-meta"><span id="handLabel">LEFT HAND</span><span id="fingerCounter">HAND 1 OF 2</span></div>
       <div class="video-wrap"><video id="cameraVideo" autoplay playsinline muted></video><canvas id="handOverlay"></canvas><div class="finger-guide"><svg viewBox="65 20 205 270" aria-hidden="true"><path d="M102 270 C78 260 72 229 78 204 L87 154 C89 141 104 140 109 154 L118 191 L115 74 C115 53 141 52 145 74 L151 165 L155 48 C157 27 183 28 185 49 L186 165 L197 66 C200 45 225 50 225 71 L217 178 L237 112 C244 92 267 101 261 122 L242 219 C235 260 207 282 168 282 Z"/></svg><span>SHOW YOUR WHOLE HAND · FIVE FINGERS</span></div><div class="camera-status" id="cameraStatus">Camera not started</div></div>
@@ -95,7 +95,6 @@
         <button class="secondary-btn hidden" id="retakeBtn">Retake</button>
         <button class="primary-btn hidden" id="acceptBtn">Use photo →</button>
       </div>
-      <label class="auto-toggle"><input type="checkbox" id="autoCapture"> Automatically capture when one hand is detected and steady</label>
       <div class="capture-footer"><button class="text-btn" id="cancelCapture">Cancel</button><span id="captureHelp">Allow camera access when prompted.</span></div>
     </div>
   </div>
